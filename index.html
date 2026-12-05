@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="tr" data-lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Büşra Erdem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,600&family=Pinyon+Script&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  kişisel ama ciddi: dergi + günlük + mühendislik laboratuvarı
+   IDEA   Büşra'nın kendi mühendislik dergisi: kapak, içindekiler, proje dosyaları, saha sayfaları, arka kapak
+   PICTURE kapakta polaroid ve bantla yapıştırılmış saha fotoğrafları; projelerde kolaj makaraları + kareli "lab notu" kâğıdı
+   COLOUR krem/kırık beyaz zemin, pudra pembe alanlar, fuşya vurgu, mürdüm koyu bantlar ve metin, zeytin küçük detaylar
+   TYPE   Fraunces (yalnız başlıklar) + Pinyon Script (yalnızca imza) + Instrument Sans (metin)
+   LAYOUT kapak: tam genişlik başlık, altında kapak yazıları | kolaj; telefonda başlık, kolaj, yazılar */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4ec,#1c0a17);--paper:light-dark(#fffaf4,#2a1222);--ink:light-dark(#2b0d22,#f8e9ef);--mute:light-dark(#6e5163,#cdb0bf);
+--powder:light-dark(#f7cfdc,#5a2343);--fuchsia:light-dark(#c8175f,#ff5d9e);--plum:#4a1236;--olive:light-dark(#62652a,#b9bd6a);--line:light-dark(#ead6dc,#4a2a3c);--grid:light-dark(#efd9e1,#3a1a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;font-variation-settings:"SOFT" 50,"WONK" 0;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,4.6vw,58px)}h3{font-size:clamp(28px,3.1vw,40px);font-weight:700}
+a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--fuchsia);outline-offset:3px}
+:root[data-lang=en] .tr{display:none!important}:root:not([data-lang=en]) .en{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:8px max(5vw,16px)}
+.sig{font-family:"Pinyon Script",cursive;font-size:32px;line-height:1;margin-right:auto;text-decoration:none;color:var(--fuchsia)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 18px}
+.top nav a{font-weight:600;font-size:15px;text-decoration:none;padding:10px 0}
+.top nav a:hover{color:var(--fuchsia)}
+.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{font:600 14px "Instrument Sans",sans-serif;min-width:46px;min-height:38px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.top nav{order:3;width:100%;gap:0 14px;overflow-x:auto;flex-wrap:nowrap}.top nav a{flex:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="sig" href="#kapak" aria-label="Büşra Erdem, başa dön">Büşra Erdem</a>
+  <nav aria-label="Bölümler">
+    <a href="#hakkimda"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+    <a href="#projeler"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+    <a href="#ekip"><span class="tr">Saha ve ekip</span><span class="en">Field &amp; team</span></a>
+    <a href="#beceriler"><span class="tr">Beceriler</span><span class="en">Skills</span></a>
+    <a href="#iletisim"><span class="tr">İletişim</span><span class="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Dil / Language"><button type="button" data-l="tr" aria-pressed="true">TR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<style>
+.cover{background:var(--powder);position:relative;padding-bottom:0}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.mast h1{font-size:clamp(60px,10.5vw,150px);font-weight:800;letter-spacing:-.03em;line-height:.95}
+.mast h1 i{font-weight:500}
+.issue{font-weight:600;font-size:15px;text-align:right;max-width:22ch}
+.cover-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);padding-block:clamp(26px,3.5vw,44px) clamp(40px,5vw,72px)}
+.lede{font-size:clamp(19px,1.7vw,22px);line-height:1.5;margin:0 0 22px;max-width:40ch}
+.lines{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:0}
+.lines li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.lines b{font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:30px;color:var(--fuchsia);line-height:1;min-width:1.6em}
+.lines a{font-size:19px;font-weight:600;text-decoration:none;line-height:1.25}
+.lines a:hover{color:var(--fuchsia)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn:hover{background:var(--fuchsia);border-color:var(--fuchsia);color:#fff}
+.mailtext{font-size:15px;margin-top:10px;color:var(--mute)}
+.collage{position:relative;min-height:clamp(420px,46vw,600px)}
+.pol{background:#fffaf4;padding:10px 10px 0;box-shadow:0 2px 3px #2b0d2226,0 14px 30px -12px #2b0d2255;position:absolute;margin:0}
+.pol img{width:100%;height:100%;object-fit:cover}
+.pol figcaption{font:500 14px/1.3 "Instrument Sans",sans-serif;color:#2b0d22;padding:9px 4px 11px}
+.tape{position:absolute;width:110px;height:30px;background:color-mix(in srgb,#f7cfdc 75%,transparent);border-left:2px dashed #ffffff80;border-right:2px dashed #ffffff80;top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);z-index:2}
+.tape.olive{background:color-mix(in srgb,#b9bd6a 70%,transparent)}
+.p1{width:74%;left:4%;top:0;transform:rotate(-2.2deg)}@media(min-width:861px){.collage{min-height:clamp(560px,52vw,690px)}.collage .p2{top:calc(clamp(250px,28vw,380px) + 66px)}.p1 figcaption{padding-left:40%}}.p1 .im{height:clamp(250px,28vw,380px)}
+.p2{width:44%;right:0;top:46%;transform:rotate(3deg);z-index:3}.p2 .im{height:clamp(130px,13vw,180px)}
+.p3{width:34%;left:0;bottom:0;transform:rotate(2deg);z-index:2}.p3 .im{height:clamp(150px,15vw,210px)}
+.sticker{position:absolute;right:2%;top:-2%;z-index:4;width:clamp(128px,12vw,158px);aspect-ratio:1;border-radius:50%;background:var(--fuchsia);color:#fff;display:grid;place-content:center;text-align:center;padding:14px;transform:rotate(8deg);box-shadow:0 8px 18px -8px #4a1236aa}
+.sticker b{font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:21px;line-height:1.05}
+.sticker span{font-size:13px;font-weight:600;line-height:1.25;margin-top:4px}
+.check{height:22px;background:repeating-conic-gradient(var(--plum) 0 25%,#fffaf4 0 50%) 0 0/22px 22px}
+@media(max-width:860px){.cover-grid{grid-template-columns:1fr}.collage{order:-1;min-height:clamp(400px,110vw,560px)}.p1{width:82%}.p2{width:52%;top:52%}.p3{width:44%}.issue{text-align:left}}
+@media(max-width:600px){.collage{min-height:560px}.p1{width:88%;left:2%}.p1 .im{height:250px}.p2{width:54%;top:318px;right:0}.p2 .im{height:120px}.p3{width:42%;top:300px;left:0;bottom:auto}.p3 .im{height:170px}.sticker{width:118px;right:0;top:-10px}.sticker b{font-size:17px}.sticker span{font-size:12px}}
+</style>
+<section id="kapak" class="cover band">
+<div class="wrap">
+  <div class="mast">
+    <h1>Büşra <i>Erdem</i></h1>
+    <div class="issue"><span class="tr">Mühendislik portfolyosu, sayı 2026. Yapay zekâ, görü ve otonom sistemler.</span><span class="en">Engineering portfolio, 2026 issue. AI, computer vision and autonomous systems.</span></div>
+  </div>
+  <div class="cover-grid">
+    <div>
+      <p class="lede"><span class="tr">Merak ettiğim şeyi araştırıyor, ekibini kuruyor, kodunu yazıyor ve sahada test ediyorum. Göl üstündeki bir tekneden görme engelli bir kullanıcının telefonuna kadar.</span><span class="en">I research what I'm curious about, build the team, write the code and test it in the field. From a boat on a lake to the phone of a visually impaired user.</span></p>
+      <ol class="lines">
+        <li><b>3×</b><a href="#ekip"><span class="tr">TEKNOFEST finali, üç farklı kategoride</span><span class="en">TEKNOFEST finalist in three different categories</span></a></li>
+        <li><b>~1M</b><a href="#photoai"><span class="tr">fotoğraflık arşivi buluta göndermeden analiz eden sistem</span><span class="en">photo archive analysed without leaving the company network</span></a></li>
+        <li><b>1</b><a href="#voiceguide"><span class="tr">dokunuşla fotoğrafı sese çeviren rehber: VoiceGuide AI</span><span class="en">tap turns a photo into speech: VoiceGuide AI</span></a></li>
+        <li><b>%96</b><a href="#nlp"><span class="tr">doğruluk: Türkçe yorumlarda duygu analizi</span><span class="en">accuracy in Turkish sentiment analysis</span></a></li>
+      </ol>
+      <div class="cta">
+        <a class="btn main" href="mailto:busraerdm994@gmail.com"><span class="tr">E-posta gönder</span><span class="en">Send an email</span></a>
+        <a class="btn" href="https://github.com/busraerdmm994">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/b%C3%BC%C5%9Fra-erdem">LinkedIn</a>
+      </div>
+      <div class="mailtext">busraerdm994@gmail.com</div>
+    </div>
+    <div class="collage" aria-label="Saha fotoğrafları kolajı">
+      <figure class="pol p1"><span class="tape"></span><div class="im"><img width="1600" height="1200" src="img/hero_drone.jpg" alt="Büşra, göl kıyısında İDA üzerindeki drone'un yanında dizüstü bilgisayarla" style="object-position:30% 55%"></div><figcaption><span class="tr">Göl kıyısında saha testi, Temmuz 2026</span><span class="en">Lakeside field test, July 2026</span></figcaption></figure>
+      <figure class="pol p2"><span class="tape olive"></span><div class="im"><img width="1600" height="500" src="img/ida_yolo.jpg" alt="Gerçek parkurda turuncu şamandıraları işaretleyen YOLO çıktısı" style="object-position:92% 60%"></div><figcaption><span class="tr">Gerçek parkurda şamandıra tespiti</span><span class="en">Buoy detection on the real course</span></figcaption></figure>
+      <figure class="pol p3"><span class="tape"></span><div class="im"><img width="717" height="1400" src="img/vg_describe.jpg" alt="VoiceGuide AI uygulamasında fotoğrafın sesli betimlemesi" style="object-position:50% 20%"></div><figcaption>VoiceGuide AI</figcaption></figure>
+      <div class="sticker"><b><span class="tr">Staj arıyorum</span><span class="en">Open to internship</span></b><span><span class="tr">8 Şubat – 30 Mayıs 2027, tam zamanlı</span><span class="en">8 Feb – 30 May 2027, full-time</span></span></div>
+    </div>
+  </div>
+</div>
+<div class="check" aria-hidden="true"></div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.note{background:var(--paper);border-radius:4px;padding:clamp(24px,3.5vw,44px);background-image:repeating-linear-gradient(transparent 0 33px,var(--grid) 33px 34px);background-position:0 18px;box-shadow:0 1px 0 var(--line),0 18px 40px -26px #4a123680;position:relative}
+.note::before{content:"";position:absolute;left:clamp(14px,2vw,24px);top:0;bottom:0;border-left:2px solid color-mix(in srgb,var(--fuchsia) 45%,transparent)}
+.note h2{margin-bottom:18px}
+.note p{font-size:clamp(18px,1.6vw,20px);line-height:34px;margin:0 0 34px;max-width:58ch}
+.note .by{font-family:"Pinyon Script",cursive;font-size:44px;line-height:1;color:var(--fuchsia);margin:0}
+.side{display:grid;gap:22px}
+.side .pol{position:relative;transform:rotate(2.5deg);width:min(100%,360px);justify-self:center}
+.side .pol .im{height:clamp(300px,32vw,420px)}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.words i{font-style:inherit}
+.words span{font-family:"Instrument Sans",sans-serif;font-weight:700;font-weight:600;font-size:21px;padding:4px 16px;border-radius:99px;background:var(--powder)}
+.words span:nth-child(2){background:var(--plum);color:#fff;transform:rotate(-2deg)}
+.words span:nth-child(3){border:1.5px solid var(--olive);background:transparent;color:var(--olive)}
+.words span:nth-child(4){transform:rotate(2deg)}
+.flow{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px;border-top:2px solid var(--ink)}
+.flow div{padding:16px 16px 4px 0}
+.flow b{font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:42px;line-height:1;color:var(--fuchsia);display:block}
+.flow strong{display:block;font-size:18px;margin-top:6px}
+.flow p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+</style>
+<section id="hakkimda" class="about band">
+<div class="wrap">
+  <article class="note">
+    <h2><span class="tr">Hakkımda</span><span class="en">About me</span></h2>
+    <p class="tr">Merak ettiğim şeyleri araştırmakla yetinmeyip onları çalışan projelere dönüştürmeyi seviyorum. Yazılım mühendisliği eğitimim boyunca yapay zekâdan otonom sistemlere, görüntü işlemeden veri mühendisliğine kadar farklı alanlarda projeler geliştirdim. Takım çalışmalarında sorumluluk almayı, fikirleri somutlaştırmayı ve karşılaştığım problemleri çözerek ilerlemeyi önemsiyorum. Benim için mühendislik, yalnızca çalışan kod yazmak değil; gerçek bir ihtiyaca dokunan çözümler üretmek.</p>
+    <p class="en">I'm not satisfied with just researching the things I'm curious about. I like turning them into projects that actually work. During my software engineering studies I've built projects across AI, autonomous systems, computer vision and data engineering. In a team, I care about taking ownership, making ideas concrete and moving forward by solving the problems in front of me. To me, engineering isn't only about writing code that runs; it's about building solutions that meet a real need.</p>
+    <p class="by">Büşra</p>
+  </article>
+  <div class="side">
+    <figure class="pol"><span class="tape olive"></span><div class="im"><img width="1200" height="1600" src="img/kara_night.jpg" alt="Büşra, gece kampüste dizüstü bilgisayarı ve test aracıyla" style="object-position:40% 62%"></div><figcaption><span class="tr">Gece testi: kod hazır, araç hazır.</span><span class="en">Night test: code ready, robot ready.</span></figcaption></figure>
+    <div class="words"><span><i class="tr">Meraklı</i><i class="en">Curious</i></span><span><i class="tr">Araştırmacı</i><i class="en">Researcher</i></span><span><i class="tr">Üretken</i><i class="en">Maker</i></span><span><i class="tr">Çözüm odaklı</i><i class="en">Solution-driven</i></span></div>
+  </div>
+  <div class="flow">
+    <div><b>1</b><strong class="tr">Araştır</strong><strong class="en">Research</strong><p class="tr">Problemi ve literatürü anla</p><p class="en">Understand the problem and prior work</p></div>
+    <div><b>2</b><strong class="tr">Ekip kur</strong><strong class="en">Build the team</strong><p class="tr">Doğru insanları bir araya getir</p><p class="en">Bring the right people together</p></div>
+    <div><b>3</b><strong class="tr">Planla</strong><strong class="en">Plan</strong><p class="tr">Mimariyi ve görevleri çiz</p><p class="en">Sketch the architecture and tasks</p></div>
+    <div><b>4</b><strong class="tr">Geliştir</strong><strong class="en">Build</strong><p class="tr">Modeli, backend'i, arayüzü yaz</p><p class="en">Write the model, backend and UI</p></div>
+    <div><b>5</b><strong class="tr">Sahada test et</strong><strong class="en">Test in the field</strong><p class="tr">Simülasyonda bırakma, gerçek donanımda dene</p><p class="en">Don't stop at simulation; run it on real hardware</p></div>
+  </div>
+</div>
+</section>
+
+<style>
+.projects{background:var(--paper);border-block:1px solid var(--line)}
+.toc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(20px,3vw,36px)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 24px}
+.toc li a{display:flex;gap:10px;align-items:baseline;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.toc li a b{font-family:"Instrument Sans",sans-serif;font-weight:700;color:var(--fuchsia);font-size:22px}
+.toc li a:hover{color:var(--fuchsia)}
+.story{padding-block:clamp(36px,5vw,72px);border-top:2px solid var(--ink)}
+.story-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 48px;align-items:end;margin-bottom:24px}
+.kick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{font-size:14px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--powder);color:var(--ink)}
+.tag.hot{background:var(--fuchsia);color:#fff}
+.tag.ol{background:transparent;border:1.5px solid var(--olive);color:var(--olive)}
+.dek{font-size:clamp(18px,1.6vw,21px);margin:0;color:var(--mute);font-family:"Instrument Sans",sans-serif;font-weight:700;font-style:italic}
+.story-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.story-body h4{font:700 15px "Instrument Sans",sans-serif;color:var(--fuchsia);margin:18px 0 4px}
+.story-body h4:first-child{margin-top:0}
+.story-body p,.story-body ul{margin:0;max-width:64ch}
+.story-body ul{padding-left:20px}.story-body li{margin-bottom:5px}
+.lab{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:4px;padding:20px 22px;position:relative}
+.lab>strong{display:inline-block;font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:22px;background:var(--bg);padding:0 6px;margin:0 0 8px -6px}
+.lab dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:16px}
+.lab dt{font-weight:700;color:var(--olive);white-space:nowrap}
+.lab dd{margin:0}
+.lab .big{font-family:"Instrument Sans",sans-serif;font-weight:700;font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--fuchsia)}
+.lab p{margin:10px 0 0;font-size:16px}
+.reel-wrap{margin-top:30px}
+.reel{display:flex;align-items:flex-start;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 6px 24px;scrollbar-width:thin}
+.reel .pol{position:relative;flex:none;scroll-snap-align:start;cursor:zoom-in;transform:rotate(var(--r,0deg))}
+.reel .pol:nth-child(3n+1){--r:-1.6deg}.reel .pol:nth-child(3n+2){--r:1.2deg}.reel .pol:nth-child(3n){--r:-.6deg}
+.reel .pol img{height:clamp(220px,26vw,320px);width:auto;max-width:min(78vw,560px);object-fit:cover}
+.reel .pol.tall img{height:clamp(300px,32vw,420px)}
+.reel .pol figcaption{max-width:min(78vw,560px);width:min-content;min-width:100%}
+.reel-nav{display:flex;align-items:center;gap:10px}
+.reel-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.reel-nav button:hover{background:var(--ink);color:var(--bg)}
+.reel-nav span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.reel-nav a{margin-left:auto;font-weight:700;color:var(--fuchsia);min-height:44px;display:inline-flex;align-items:center}
+.arch{display:grid;gap:10px;margin-top:6px}
+.arch .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.node{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.35}
+.node b{display:block;font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:18px;margin-bottom:2px}
+.node.hot{background:var(--plum);color:#fff;border-color:var(--plum)}
+.wall{border:2px dashed var(--fuchsia);border-radius:8px;padding:10px;display:grid;gap:8px}
+.wall>span{font-size:13px;font-weight:700;color:var(--fuchsia)}
+@media(max-width:900px){.toc,.story-head,.story-body{grid-template-columns:1fr}}
+@media(max-width:520px){.arch .row{grid-template-columns:1fr}}
+</style>
+<main id="projeler" class="projects band">
+<div class="wrap">
+  <div class="toc">
+    <h2><span class="tr">Proje dosyaları</span><span class="en">Project files</span></h2>
+    <ol>
+      <li><a href="#voiceguide"><b>1</b>VoiceGuide AI</a></li>
+      <li><a href="#photoai"><b>2</b>PhotoAI</a></li>
+      <li><a href="#ida"><b>3</b><span class="tr">İnsansız Deniz Aracı</span><span class="en">Unmanned Surface Vehicle</span></a></li>
+      <li><a href="#kara"><b>4</b><span class="tr">Otonom kara aracı</span><span class="en">Autonomous ground vehicle</span></a></li>
+      <li><a href="#nlp"><b>5</b><span class="tr">Türkçe NLP</span><span class="en">Turkish NLP</span></a></li>
+      <li><a href="#diger"><b>6</b><span class="tr">Diğer çalışmalar</span><span class="en">More work</span></a></li>
+    </ol>
+  </div>
+
+  <!-- VoiceGuide -->
+  <article class="story" id="voiceguide">
+    <div class="story-head">
+      <div>
+        <div class="kick"><span class="tag hot"><span class="tr">Erişilebilirlik</span><span class="en">Accessibility</span></span><span class="tag">Flutter + FastAPI</span><span class="tag ol"><span class="tr">Mayıs – Temmuz 2026</span><span class="en">May – July 2026</span></span></div>
+        <h3><span class="tr">VoiceGuide AI: kamerayı sese çeviren rehber</span><span class="en">VoiceGuide AI: a guide that turns the camera into a voice</span></h3>
+      </div>
+      <p class="dek"><span class="tr">Görme engelli bireyler ve gezginler bir yerin ya da tarihi bir objenin fotoğrafını çekiyor; uygulama onu anında, Türkçe ve sesli anlatıyor.</span><span class="en">Visually impaired people and travellers take a photo of a place or a historical object, and the app describes it instantly, out loud, in Turkish.</span></p>
+    </div>
+    <div class="story-body">
+      <div>
+        <h4><span class="tr">Ne yaptım</span><span class="en">What I built</span></h4>
+        <ul class="tr">
+          <li>Kamera, geçmiş, harita ve ayarlar ekranlarından oluşan Flutter mobil uygulaması.</li>
+          <li>Görüntüyü Gemini 2.5 Flash'a gönderip yanıtı JSON olarak, betimleme ve detay alanlarıyla alan FastAPI backend'i.</li>
+          <li>Metni Edge TTS ile doğal bir Türkçe sese çeviren seslendirme servisi.</li>
+          <li>JWT ile kullanıcı girişi; SQLAlchemy ve Alembic ile geçmiş, ziyaret edilen yerler ve istek listesi.</li>
+          <li>Sesli rehber: kullanıcı "Şu an neredeyim?" gibi sorular sorup sesli yanıt alabiliyor.</li>
+        </ul>
+        <ul class="en">
+          <li>A Flutter mobile app with camera, history, map and settings screens.</li>
+          <li>A FastAPI backend that sends the image to Gemini 2.5 Flash and gets structured JSON back with description and detail fields.</li>
+          <li>A speech service that turns the text into natural Turkish audio with Edge TTS.</li>
+          <li>JWT authentication; history, visited places and a wishlist stored with SQLAlchemy and Alembic.</li>
+          <li>A voice guide: users can ask questions such as "Where am I right now?" and hear the answer.</li>
+        </ul>
+      </div>
+      <div class="lab">
+        <strong><span class="tr">Lab notu: erişilebilirlik</span><span class="en">Lab note: accessibility</span></strong>
+        <dl class="tr">
+          <dt>Ses</dt><dd>Sesle yön verme, ayarlanabilir konuşma hızı</dd>
+          <dt>Dokunma</dt><dd>Ekranın ortasında büyük "Dokun ve çek" alanı, işlem bitince titreşim</dd>
+          <dt>Görsel</dt><dd>WCAG AAA seviyesinde yüksek kontrast, çok büyük yazı boyutu</dd>
+          <dt>Uyum</dt><dd>Ekran okuyucu optimizasyonu</dd>
+          <dt>Güvenlik</dt><dd>SOS düğmesi, çevre engel analizi</dd>
+        </dl>
+        <dl class="en">
+          <dt>Voice</dt><dd>Voice navigation, adjustable speech rate</dd>
+          <dt>Touch</dt><dd>A large "tap to capture" area in the centre, haptic feedback when a task ends</dd>
+          <dt>Visual</dt><dd>WCAG AAA high-contrast mode, extra-large text</dd>
+          <dt>Compatibility</dt><dd>Screen reader optimisation</dd>
+          <dt>Safety</dt><dd>SOS button, obstacle analysis of the surroundings</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="reel-wrap">
+      <div class="reel">
+        <figure class="pol tall"><img width="717" height="1400" src="img/vg_camera.jpg" alt="VoiceGuide kamera ekranı, AI hazır göstergesi ve büyük çekim düğmesi" loading="lazy"><figcaption><span class="tr">Kamera ekranı: tek dokunuşla çek</span><span class="en">Camera screen: capture with one tap</span></figcaption></figure>
+        <figure class="pol tall"><img width="717" height="1400" src="img/vg_describe.jpg" alt="Fotoğrafın büyük yazıyla fiziksel betimlemesi" loading="lazy"><figcaption><span class="tr">Fiziksel betimleme, okunur ve dinlenir</span><span class="en">Physical description, readable and spoken</span></figcaption></figure>
+        <figure class="pol tall"><img width="717" height="1400" src="img/vg_home.jpg" alt="Sesli rehber panelinde 'Aydın merkezden' yanıtı" loading="lazy"><figcaption><span class="tr">Sesli rehber konumu söylüyor</span><span class="en">The voice guide tells the location</span></figcaption></figure>
+        <figure class="pol tall"><img width="717" height="1400" src="img/vg_voice.jpg" alt="Sesli rehber dinleme modunda, 'şu an neredeyim' sorusu" loading="lazy"><figcaption><span class="tr">"Şu an neredeyim?"</span><span class="en">"Where am I right now?"</span></figcaption></figure>
+        <figure class="pol tall"><img width="717" height="1400" src="img/vg_a11y.jpg" alt="Erişilebilirlik ayarları: sesle yön verme, titreşim, yüksek kontrast, yazı boyutu" loading="lazy"><figcaption><span class="tr">Erişilebilirlik ayarları</span><span class="en">Accessibility settings</span></figcaption></figure>
+        <figure class="pol"><img width="615" height="420" src="img/vg_voicepick.jpg" alt="VoiceGuide ses tonu seçimi: Ela, Selim, Leyla" loading="lazy"><figcaption><span class="tr">Sesli rehber karakteri: üç farklı ses tonu</span><span class="en">Voice guide persona: three voice options</span></figcaption></figure>
+        <figure class="pol tall"><img width="717" height="1400" src="img/vg_tap.jpg" alt="Ekranın ortasında büyük 'Dokun ve çek' düğmesi" loading="lazy"><figcaption><span class="tr">İlk sürüm: dev "Dokun ve çek" düğmesi</span><span class="en">Early version: a giant "tap to capture" button</span></figcaption></figure>
+      </div>
+      <div class="reel-nav"><a href="https://github.com/busraerdmm994/VoiceGuide-AI"><span class="tr">Kaynak kod: GitHub</span><span class="en">Source code on GitHub</span></a></div>
+    </div>
+  </article>
+
+  <!-- PhotoAI -->
+  <article class="story" id="photoai">
+    <div class="story-head">
+      <div>
+        <div class="kick"><span class="tag hot"><span class="tr">IntelliumAI stajı</span><span class="en">IntelliumAI internship</span></span><span class="tag"><span class="tr">Tek başıma</span><span class="en">Solo build</span></span><span class="tag ol"><span class="tr">Yaz 2026</span><span class="en">Summer 2026</span></span></div>
+        <h3><span class="tr">PhotoAI: 1 milyon fotoğrafa şirket içinde göz</span><span class="en">PhotoAI: in-house eyes on a million photos</span></h3>
+      </div>
+      <p class="dek"><span class="tr">Elle etiketlenen, klasör klasör aranan bir arşivi, kendini anlatan bir arşive çevirdim.</span><span class="en">I turned an archive that was tagged by hand and searched folder by folder into one that describes itself.</span></p>
+    </div>
+    <div class="story-body">
+      <div>
+        <h4><span class="tr">Problem</span><span class="en">Problem</span></h4>
+        <p class="tr">Şirketin yaklaşık 1 milyon fotoğraflık arşivinde fotoğraflar elle etiketleniyor, aranan görsel klasör klasör bulunuyordu. Kurumsal fotoğrafların dışarıdaki bir bulut servisine gönderilmemesi gerekiyordu.</p>
+        <p class="en">The company's archive of about one million photos was tagged by hand, and finding an image meant going through folder after folder. Corporate photos could not be sent to an external cloud service.</p>
+        <h4><span class="tr">Ne yaptım</span><span class="en">What I built</span></h4>
+        <ul class="tr">
+          <li>Sistemi mimari tasarımdan backend'e kadar sıfırdan, tek başıma geliştirdim.</li>
+          <li>Görüntü analizini LM Studio'da çalışan şirket içi (on-premise) bir görsel dil modeliyle kurdum.</li>
+          <li>FastAPI, SQLAlchemy, Alembic ve Pydantic ile veritabanı şemasını, migration yönetimini ve veri doğrulamalı REST API'leri yazdım.</li>
+          <li>Yüz modelleri ve HDBSCAN ile fotoğrafları kişi bazında otomatik kümeleyen modülü geliştirdim.</li>
+          <li>Yaklaşık 200 çalışanlı müşteri şirketlerdeki eşzamanlı, yüksek hacimli istekler için ölçeklenebilirlik ve eşzamanlılık analizi yaptım.</li>
+        </ul>
+        <ul class="en">
+          <li>I designed and built the whole system on my own, from architecture to backend.</li>
+          <li>Image analysis runs on an on-premise vision-language model served with LM Studio.</li>
+          <li>I wrote the database schema, migrations and validated REST APIs with FastAPI, SQLAlchemy, Alembic and Pydantic.</li>
+          <li>I built a module that clusters photos by person automatically using face models and HDBSCAN.</li>
+          <li>I ran a scalability and concurrency analysis for high-volume, concurrent requests at client companies of around 200 employees.</li>
+        </ul>
+      </div>
+      <div class="lab">
+        <strong><span class="tr">Lab notu: mimari</span><span class="en">Lab note: architecture</span></strong>
+        <div class="arch" role="img" aria-label="PhotoAI mimarisi: arşiv, REST API ve arama; şirket içi sunucuda görsel dil modeli, yüz kümeleme ve veritabanı">
+          <div class="row">
+            <div class="node"><b><span class="tr">Arşiv</span><span class="en">Archive</span></b>~1M <span class="tr">fotoğraf</span><span class="en">photos</span></div>
+            <div class="node hot"><b>REST API</b>FastAPI + Pydantic</div>
+            <div class="node"><b><span class="tr">Arama</span><span class="en">Search</span></b><span class="tr">etiket ve kişiye göre</span><span class="en">by tag and person</span></div>
+          </div>
+          <div class="wall"><span><span class="tr">Şirket içi sunucu: veri dışarı çıkmaz</span><span class="en">On-premise server: data never leaves</span></span>
+            <div class="row">
+              <div class="node"><b>VLM</b>LM Studio</div>
+              <div class="node"><b><span class="tr">Yüzler</span><span class="en">Faces</span></b>HDBSCAN</div>
+              <div class="node"><b><span class="tr">Veritabanı</span><span class="en">Database</span></b>SQLAlchemy, Alembic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reel-wrap">
+      <div class="reel">
+        <figure class="pol"><img width="757" height="924" src="img/photoai_ui.jpg" alt="PhotoAI analiz ekranı: açıklama, ortam, aktivite, kişi sayısı, nesneler, etiketler ve tespit edilen yüzler; yüzler gizlendi" loading="lazy" style="height:clamp(320px,34vw,440px)"><figcaption><span class="tr">Analiz ekranı: açıklama, ortam, kişi sayısı, nesneler, etiketler ve 6 tespit edilen yüz. Kişisel veriler gizlendi.</span><span class="en">Analysis screen: description, setting, people count, objects, tags and 6 detected faces. Personal data hidden.</span></figcaption></figure>
+        <figure class="pol"><img width="1364" height="935" src="img/photoai_grid.jpg" alt="PhotoAI fotoğraf arşivi ve otomatik etiket filtreleri; fotoğraflar gizlendi" loading="lazy"><figcaption><span class="tr">Arşiv görünümü: 483 fotoğraf, otomatik etiket filtreleri (ana nesne, ortam, aktivite, ruh hali...)</span><span class="en">Archive view: 483 photos with automatic tag filters (main object, setting, activity, mood...)</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="916" src="img/photoai_search.jpg" alt="PhotoAI anlamsal arama ekranı; fotoğraflar gizlendi" loading="lazy"><figcaption><span class="tr">Anlamsal arama: "akşam yemeği" yazınca ilgili fotoğraflar geliyor</span><span class="en">Semantic search: typing "dinner" brings up matching photos</span></figcaption></figure>
+        <figure class="pol"><img width="1246" height="1062" src="img/photoai_pca.jpg" alt="Yüz embedding kümelerinin iki boyutlu PCA grafiği; yüzler pikselleştirildi" loading="lazy"><figcaption><span class="tr">Yüz embedding'lerinin PCA haritası: aynı kişiler kümelere ayrılıyor</span><span class="en">PCA map of face embeddings: the same people fall into clusters</span></figcaption></figure>
+        <figure class="pol tall"><img width="780" height="1021" src="img/photoai_upload.jpg" alt="PhotoAI ilk sürüm yükleme ekranı; fotoğraflar gizlendi" loading="lazy"><figcaption><span class="tr">İlk sürüm: tek fotoğraf ya da bütün klasör yükleme</span><span class="en">First version: upload single photos or a whole folder</span></figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- İDA -->
+  <article class="story" id="ida">
+    <div class="story-head">
+      <div>
+        <div class="kick"><span class="tag hot"><span class="tr">TEKNOFEST 2025 finalisti</span><span class="en">TEKNOFEST 2025 finalist</span></span><span class="tag">STNM</span><span class="tag ol">ROS 2 · Jetson Orin</span></div>
+        <h3><span class="tr">İnsansız Deniz Aracı: şamandıralar arasında kendi yolunu bulan tekne</span><span class="en">Unmanned Surface Vehicle: a boat that finds its own way between buoys</span></h3>
+      </div>
+      <p class="dek"><span class="tr">Algılama, planlama ve kontrol yazılımı; önce simülasyonda, sonra gölde.</span><span class="en">Perception, planning and control software; first in simulation, then on the lake.</span></p>
+    </div>
+    <div class="story-body">
+      <div>
+        <h4><span class="tr">Algılama</span><span class="en">Perception</span></h4>
+        <p class="tr">Şamandıra ve engel tespiti için 5 sınıflı YOLO modelini Jetson Orin üzerinde ZED 2 kamerayla gerçek zamanlı çalıştırdım. Değişken ışıkta renk ayrımını güçlendirmek için şamandıra tespitini HSV'den CIELAB renk uzayına taşıyıp sahada kalibre ettim.</p>
+        <p class="en">I ran a 5-class YOLO model for buoy and obstacle detection in real time on a Jetson Orin with a ZED 2 camera. To make colour separation robust to changing light, I moved buoy detection from HSV to the CIELAB colour space and calibrated it in the field.</p>
+        <h4><span class="tr">Planlama</span><span class="en">Planning</span></h4>
+        <p class="tr">Yerel engelden kaçınma için DWA, koridor geçişleri için LOS planlayıcı, PCA ile koridor yönü tahmini ve koridor duvarlarını kararlı sınıflandıran WallRoleTracker modülünü yazdım; görev akışını durum makinesiyle yönettim.</p>
+        <p class="en">I wrote DWA-based local obstacle avoidance, a LOS planner for corridor passages, PCA-based corridor heading estimation and a WallRoleTracker module that classifies corridor walls stably; a state machine manages the mission flow.</p>
+        <h4><span class="tr">Kontrol</span><span class="en">Control</span></h4>
+        <p class="tr">Saha testlerinde konum hedefli komutların motor yönünü ters çevirdiğini kök nedenine kadar izleyerek buldum; itki ve yaw hızı tabanlı SET_ATTITUDE_TARGET komutlarına geçerek aracı kararlı hale getirdim.</p>
+        <p class="en">In field tests I traced position-target commands that reversed the motor direction back to their root cause, then switched to thrust and yaw-rate based SET_ATTITUDE_TARGET commands to make the vehicle stable.</p>
+      </div>
+      <div class="lab">
+        <strong><span class="tr">Lab notu: sahadan önce</span><span class="en">Lab note: before the field</span></strong>
+        <p class="tr">Algoritmaları sahaya çıkmadan doğrulamak için Docker tabanlı Gazebo / ArduPilot SITL ortamı kurdum. Kritik Tasarım Raporu'nu yazdım ve sistem mimarisi diyagramlarını hazırladım.</p>
+        <p class="en">I set up a Docker-based Gazebo / ArduPilot SITL environment to validate the algorithms before going out. I wrote the Critical Design Report and drew the system architecture diagrams.</p>
+        <dl style="margin-top:14px"><dt><span class="tr">Donanım</span><span class="en">Hardware</span></dt><dd>Jetson Orin, ZED 2, Pixhawk / ArduPilot</dd><dt><span class="tr">Yazılım</span><span class="en">Software</span></dt><dd>ROS 2, Python, YOLO, OpenCV, MAVLink, Docker, Gazebo</dd></dl>
+      </div>
+    </div>
+    <div class="reel-wrap">
+      <div class="reel">
+        <figure class="pol"><img width="932" height="521" src="img/ida_hud_lake2.jpg" alt="Göl testinde İDA kamera arayüzü, turuncu dubalar işaretli" loading="lazy"><figcaption><span class="tr">Gölde canlı arayüz: sol/merkez/sağ mesafe, durum, duba sayısı ve iz haritası (2026)</span><span class="en">Live HUD on the lake: left/centre/right range, state, buoy count and track map (2026)</span></figcaption></figure>
+        <figure class="pol"><img width="930" height="524" src="img/ida_hud_lake.jpg" alt="İDA arayüzünde engel uyarısı ve koridor durumu" loading="lazy"><figcaption><span class="tr">Koridor modunda engel uyarısı</span><span class="en">Obstacle warning in corridor mode</span></figcaption></figure>
+        <figure class="pol"><img width="960" height="541" src="img/ida_hud_land.jpg" alt="Gece kara testinde dubaları işaretleyen İDA arayüzü" loading="lazy"><figcaption><span class="tr">Kara testi: aynı yazılım gece dubalarla denendi</span><span class="en">Land test: the same stack tried at night with cones</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="1200" src="img/ida_lake_team.jpg" alt="STNM ekibi göl kıyısında kırmızı İDA gövdesiyle" loading="lazy"><figcaption><span class="tr">Göl kıyısında ekip ve araç, Temmuz 2025</span><span class="en">Team and boat by the lake, July 2025</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="1200" src="img/ida_pond.jpg" alt="İDA prototipi havuzda seyir testinde" loading="lazy"><figcaption><span class="tr">İlk prototip, havuz testi (Mayıs 2025)</span><span class="en">First prototype, pool test (May 2025)</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="500" src="img/ida_yolo.jpg" alt="Gerçek parkurda YOLO ile turuncu şamandıra tespiti" loading="lazy"><figcaption><span class="tr">Gerçek parkurda YOLO ile şamandıra tespiti</span><span class="en">YOLO buoy detection on the real course</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="1010" src="img/ida_gazebo.jpg" alt="Gazebo simülasyonunda parkur ve renk tespiti penceresi" loading="lazy"><figcaption><span class="tr">Gazebo'da parkur ve renk tespiti (Mayıs 2026)</span><span class="en">Course and colour detection in Gazebo (May 2026)</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="1010" src="img/ida_color.jpg" alt="Simülasyonda kırmızı, yeşil ve siyah şamandıraların açı ve alan çıktıları" loading="lazy"><figcaption><span class="tr">Renk tespitinde açı ve alan çıktıları</span><span class="en">Bearing and area outputs of colour detection</span></figcaption></figure>
+        <figure class="pol"><img width="1430" height="968" src="img/ida_sim.jpg" alt="Simülasyonda turuncu ve sarı şamandıraların kutularla işaretlenmesi" loading="lazy"><figcaption><span class="tr">Simülasyonda şamandıra sınıflandırma</span><span class="en">Buoy classification in simulation</span></figcaption></figure>
+        <figure class="pol tall"><img width="1200" height="1600" src="img/ida_shore.jpg" alt="Dört iticili İDA göl kıyısında" loading="lazy"><figcaption><span class="tr">Göl testi öncesi (Temmuz 2025)</span><span class="en">Before the lake test (July 2025)</span></figcaption></figure>
+        <figure class="pol tall"><img width="750" height="1334" src="img/ida_red.jpg" alt="Kırmızı gövdeli İDA gölde" loading="lazy"><figcaption><span class="tr">Yeni gövdeyle gölde (2026)</span><span class="en">On the lake with the new hull (2026)</span></figcaption></figure>
+      </div>
+    </div>
+  <div class="vids"><h4><span class="tr">Video</span><span class="en">Video</span></h4><div class="vrow"><a class="pol vid" href="https://drive.google.com/file/d/1gye7tV6jDo7tEOHVNMYQcUNAXTUB7mZn/view"><img width="1600" height="1010" src="img/ida_gazebo.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="vcap"><span class="tr">Gazebo simülasyonu, 8 Mayıs 2026</span><span class="en">Gazebo simulation, 8 May 2026</span></span></a></div></div>
+  </article>
+
+  <!-- Kara -->
+  <article class="story" id="kara">
+    <div class="story-head">
+      <div>
+        <div class="kick"><span class="tag hot"><span class="tr">Uluslararası yarışma</span><span class="en">International competition</span></span><span class="tag">STNM</span><span class="tag ol"><span class="tr">Devam ediyor</span><span class="en">Ongoing</span></span></div>
+        <h3><span class="tr">Otonom kara aracı: şeridi gör, engelden kaç</span><span class="en">Autonomous ground vehicle: see the lane, avoid the obstacle</span></h3>
+      </div>
+      <p class="dek"><span class="tr">Laboratuvar zeminine bantla çizdiğimiz parkurdan kampüse.</span><span class="en">From a course taped onto the lab floor to the campus.</span></p>
+    </div>
+    <div class="story-body">
+      <div>
+        <ul class="tr">
+          <li>ROS 2 Humble üzerinde algılama ve yol takip yazılımını geliştiriyorum.</li>
+          <li>ZED 2i kamerayla şerit segmentasyonu yapıp maskelerden şerit geometrisini ve aracın izleyeceği merkez hattını çıkardım.</li>
+          <li>Merkez hattı takibi için Pure Pursuit, engelden kaçınma için APF (Artificial Potential Field) uyguladım.</li>
+          <li>Lidar ve Pixhawk entegrasyonunu tamamlayıp sistemi test aracında çalışır hale getirdim.</li>
+        </ul>
+        <ul class="en">
+          <li>I'm developing the perception and path-following software on ROS 2 Humble.</li>
+          <li>I segment lanes with a ZED 2i camera and extract the lane geometry and the centre line to follow from the masks.</li>
+          <li>I implemented Pure Pursuit for centre-line tracking and an Artificial Potential Field (APF) for obstacle avoidance.</li>
+          <li>I completed the lidar and Pixhawk integration and got the system running on the test vehicle.</li>
+        </ul>
+      </div>
+      <div class="lab"><strong><span class="tr">Lab notu</span><span class="en">Lab note</span></strong><dl><dt><span class="tr">Algı</span><span class="en">Perception</span></dt><dd><span class="tr">Şerit segmentasyonu, merkez hattı</span><span class="en">Lane segmentation, centre line</span></dd><dt><span class="tr">Takip</span><span class="en">Tracking</span></dt><dd>Pure Pursuit</dd><dt><span class="tr">Kaçınma</span><span class="en">Avoidance</span></dt><dd>APF</dd><dt><span class="tr">Donanım</span><span class="en">Hardware</span></dt><dd>ZED 2i, Lidar, Pixhawk</dd></dl></div>
+    </div>
+    <div class="reel-wrap">
+      <div class="reel">
+        <figure class="pol"><img width="1600" height="901" src="img/ugv_rviz.jpg" alt="RViz ekranında maliyet haritası, beyaz planlanan yol ve terminal logları" loading="lazy"><figcaption><span class="tr">RViz: maliyet haritası, planlanan yol ve canlı ROS 2 düğüm logları (Kasım 2026)</span><span class="en">RViz: cost map, planned path and live ROS 2 node logs (Nov 2026)</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="1023" src="img/ugv_corridor.jpg" alt="RViz ekranında koridor kamera görüntüsü ve yerel yol" loading="lazy"><figcaption><span class="tr">Koridorda gerçek test: işlenmiş kamera, kuş bakışı maliyet ve yerel yol</span><span class="en">Real corridor test: processed camera, bird's-eye cost and local path</span></figcaption></figure>
+        <figure class="pol"><img width="1479" height="551" src="img/ugv_split.jpg" alt="Kamera görüntüsünde mavi ve turuncu işaretli şerit bantları ve kuş bakışı" loading="lazy"><figcaption><span class="tr">Sol ve sağ şeridin ayrılması: işlem süresi 4,4 ms</span><span class="en">Separating the left and right lanes: 4.4 ms processing</span></figcaption></figure>
+        <figure class="pol"><img width="1483" height="550" src="img/ugv_bev.jpg" alt="Yeşil işaretli şerit bantları ve kuş bakışı mesafe ölçümü" loading="lazy"><figcaption><span class="tr">Kuş bakışı ölçüm: bantların araca uzaklığı santimetre cinsinden</span><span class="en">Bird's-eye measurement: lane distance to the vehicle in centimetres</span></figcaption></figure>
+        <figure class="pol tall"><img width="979" height="1584" src="img/ugv_sim.jpg" alt="Simülasyonda dört farklı şerit senaryosu ve maliyet haritaları" loading="lazy"><figcaption><span class="tr">Simülasyonda dört senaryo: tek bant, iki bant, kadrajdan çıkan çizgi, viraj</span><span class="en">Four simulation cases: one lane, two lanes, lost line, curve</span></figcaption></figure>
+        <figure class="pol"><img width="1600" height="476" src="img/ugv_sim2.jpg" alt="Gazebo simülasyon parkuru ve şerit tespit debug penceresi" loading="lazy"><figcaption><span class="tr">Gazebo parkuru ve şerit debug görüntüsü</span><span class="en">Gazebo course and lane debug view</span></figcaption></figure>
+        <figure class="pol tall"><img width="1200" height="1600" src="img/kara_track.jpg" alt="Laboratuvarda siyah naylon ve beyaz bantla kurulmuş şerit parkuru ve test aracı" loading="lazy"><figcaption><span class="tr">Laboratuvardaki şerit parkuru (Ekim 2026)</span><span class="en">Lane course in the lab (Oct 2026)</span></figcaption></figure>
+        <figure class="pol tall"><img width="1200" height="1600" src="img/kara_night.jpg" alt="Büşra gece kampüste test aracının yanında" loading="lazy"><figcaption><span class="tr">Kampüste gece testi (Temmuz 2026)</span><span class="en">Night test on campus (July 2026)</span></figcaption></figure>
+      </div>
+      <div class="vids"><h4><span class="tr">Videolar</span><span class="en">Videos</span></h4><div class="vrow"><a class="pol vid" href="https://drive.google.com/file/d/1dZJpHEKxoQ_DBWu3l44IYf0IHUT9ymr9/view"><img width="1200" height="1600" src="img/kara_track.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="vcap"><span class="tr">Parkur testi, 1 Kasım 2026</span><span class="en">Course test, 1 Nov 2026</span></span></a><a class="pol vid" href="https://drive.google.com/file/d/1ghR9JKkNnQJ9zNJqnRuAeyMTRUu-oP8b/view"><img width="1600" height="901" src="img/ugv_rviz.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="vcap"><span class="tr">Ekran kaydı, 31 Ekim 2026</span><span class="en">Screen recording, 31 Oct 2026</span></span></a><a class="pol vid" href="https://drive.google.com/file/d/1AZvUfJGcqzi8L-w9E6HklBZVsHaLAdi3/view"><img width="1600" height="1023" src="img/ugv_corridor.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="vcap"><span class="tr">Koridor testi, 25 Ekim 2026</span><span class="en">Corridor test, 25 Oct 2026</span></span></a><a class="pol vid" href="https://drive.google.com/file/d/1q-TKZ_mgoin7LrAzXR8USuRDkYBRke0Q/view"><img width="1600" height="476" src="img/ugv_sim2.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="vcap"><span class="tr">Simülasyon, 21 Ekim 2026</span><span class="en">Simulation, 21 Oct 2026</span></span></a></div></div>
+    </div>
+  </article>
+
+  <!-- NLP -->
+  <article class="story" id="nlp">
+    <div class="story-head">
+      <div>
+        <div class="kick"><span class="tag hot"><span class="tr">TEKNOFEST 2024 finalisti</span><span class="en">TEKNOFEST 2024 finalist</span></span><span class="tag"><span class="tr">Turkcell kategorisi</span><span class="en">Turkcell category</span></span><span class="tag ol">NLPhoenix</span></div>
+        <h3><span class="tr">Yorumlarda hangi firma, hangi duygu?</span><span class="en">Which company, which sentiment?</span></h3>
+      </div>
+      <p class="dek"><span class="tr">Türkçe internet yorumlarında firmaları bulan ve her firma için görüşü ayrı sınıflandıran sistem.</span><span class="en">A system that finds companies in Turkish online comments and classifies the opinion about each one separately.</span></p>
+    </div>
+    <div class="story-body">
+      <div>
+        <ul class="tr">
+          <li>Varlık ismi tanıma (NER) ve duygu analizi için özgün bir Türkçe veri seti oluşturdum; ön işleme ve veri çoğaltma ile genişlettim.</li>
+          <li>Duygu analizi için BERT modelini fine-tune ettim.</li>
+          <li>BERTurk ve ABSA modellerini fine-tune ederek firma adlarını ve her firmaya yönelik görüşü olumlu, olumsuz ya da nötr olarak sınıflandıran sistemi geliştirdik.</li>
+        </ul>
+        <ul class="en">
+          <li>I built an original Turkish dataset for named entity recognition (NER) and sentiment analysis, and expanded it with preprocessing and data augmentation.</li>
+          <li>I fine-tuned a BERT model for sentiment analysis.</li>
+          <li>We fine-tuned BERTurk and ABSA models to build a system that detects company names and labels the opinion about each one as positive, negative or neutral.</li>
+        </ul>
+      </div>
+      <div class="lab">
+        <strong><span class="tr">Lab notu: sonuçlar</span><span class="en">Lab note: results</span></strong>
+        <div class="big">%96</div>
+        <p class="tr">duygu analizinde doğruluk</p><p class="en">accuracy in sentiment analysis</p>
+        <dl style="margin-top:12px"><dt>F1 · NER</dt><dd>0,9543</dd><dt>F1 · ABSA</dt><dd>0,9535</dd></dl>
+      </div>
+    </div>
+    <div class="reel-wrap">
+      <div class="reel">
+        <figure class="pol"><img width="1123" height="544" src="img/nlp_f1.jpg" alt="Altı BERT modelinin F1 skoru karşılaştırması" loading="lazy"><figcaption><span class="tr">Model karşılaştırması: F1 skorları</span><span class="en">Model comparison: F1 scores</span></figcaption></figure>
+        <figure class="pol"><img width="1404" height="923" src="img/nlp_demo.jpg" alt="NLPhoenix demo arayüzü" loading="lazy"><figcaption><span class="tr">Demo arayüzü: varlık ve duygu</span><span class="en">Demo UI: entity and sentiment</span></figcaption></figure>
+        <figure class="pol"><img width="1366" height="648" src="img/nlp_freq.jpg" alt="Veri setinde en sık geçen firma adları grafiği" loading="lazy"><figcaption><span class="tr">Veri analizi: en sık geçen firmalar</span><span class="en">Data analysis: most frequent companies</span></figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <style>
+  .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);padding-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
+  .mini{background:var(--bg);border-radius:6px;padding:22px;border:1px solid var(--line)}
+  .mini .tag{display:inline-block;margin-bottom:10px}
+  .mini h3{font-size:28px;margin-bottom:8px}
+  .mini p{margin:0;color:var(--mute);font-size:16px}
+  .mimg{width:calc(100% + 44px);max-width:none;height:170px;object-fit:cover;margin:-22px -22px 16px;border-radius:6px 6px 0 0}
+  @media(max-width:860px){.minis{grid-template-columns:1fr}}
+  </style>
+  <div id="diger" class="minis">
+    <div class="mini"><img class="mimg" width="1600" height="1200" src="img/tf_stage.jpg" alt="STNM ekibi TEKNOFEST 2026 final alanında" loading="lazy"><span class="tag hot"><span class="tr">TEKNOFEST 2026 finalisti</span><span class="en">TEKNOFEST 2026 finalist</span></span><h3>Çelikkubbe</h3><p class="tr">TEKNOFEST 2026 Güneydoğu Hava Savunma Sistemleri finalisti. Ekipte görüntü işleme tarafında çalıştım; farklı kaynaklardan gelen veri setlerini birleştirip YOLO modeli eğittim.</p><p class="en">Finalist at TEKNOFEST 2026 Southeast Air Defence Systems. I worked on the computer vision side of the team, merging datasets from different sources and training a YOLO model.</p></div>
+    <div class="mini"><span class="tag"><span class="tr">TÜBİTAK BİGG girişimi</span><span class="en">TÜBİTAK BİGG startup</span></span><h3>CarbonSight</h3><p class="tr">Karbon emisyonu danışmanlarının müşteri takibini kolaylaştıran yapay zekâ destekli platformun proje yürütücüsüyüm. Video pitch'i hazırlayıp sundum (Temmuz 2026).</p><p class="en">I lead this AI-powered platform that helps carbon emission consultants track their clients, and prepared and presented its video pitch (July 2026).</p></div>
+    <div class="mini"><span class="tag"><span class="tr">Hackathon finalisti</span><span class="en">Hackathon finalist</span></span><h3><span class="tr">Küfür ve argo tespiti</span><span class="en">Profanity &amp; slang detection</span></h3><p class="tr">Alibaba &amp; ATP Hackathon 2024'te Türkçe metinlerde küfür ve argo ifadeleri tespit eden modeli ekip olarak geliştirdik.</p><p class="en">At the Alibaba &amp; ATP Hackathon 2024 our team built a model that detects profanity and slang in Turkish text.</p></div>
+  </div>
+</div>
+</main>
+
+<style>
+.team{background:var(--plum);color:#fff7fa}
+.team .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.team .head p{margin:0;color:#f3d5e1;max-width:60ch}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:clamp(28px,4vw,48px)}
+.role{border:1px solid #ffffff38;border-radius:6px;padding:18px}
+.role b{font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:22px;display:block;margin-bottom:4px;color:#ffc2d8}
+.role p{margin:0;font-size:16px}
+.ribbons{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(24px,3vw,40px)}
+.rib{background:#fffaf4;color:#2b0d22;padding:10px 18px 10px 14px;border-radius:4px;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%)}
+.rib b{font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:26px;color:#c8175f;line-height:1}
+.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 18px;align-items:start}
+.board .pol{position:relative;cursor:zoom-in}
+.board .pol img{width:100%;height:clamp(190px,20vw,280px);object-fit:cover}
+.b1{grid-column:span 5;transform:rotate(-1.5deg)}.b2{grid-column:span 4;transform:rotate(1.5deg);margin-top:30px}.b3{grid-column:span 3;transform:rotate(-2deg)}
+.b4{grid-column:span 4;transform:rotate(1deg)}.b5{grid-column:span 4;transform:rotate(-1deg);margin-top:20px}.b6{grid-column:span 4;transform:rotate(2deg)}
+.b3 img{height:clamp(240px,26vw,360px)!important;object-position:50% 15%}
+@media(max-width:860px){.team .head,.roles{grid-template-columns:1fr}.board{grid-template-columns:1fr 1fr}.board .pol{grid-column:auto;margin-top:0}}
+@media(max-width:480px){.board{grid-template-columns:1fr}}
+.b7{grid-column:span 5;transform:rotate(1.2deg)}.b8{grid-column:span 4;transform:rotate(-1.5deg);margin-top:16px}.b9{grid-column:span 3;transform:rotate(2deg)}
+.b9 img{height:clamp(240px,26vw,360px)!important;object-position:50% 30%}
+.vids{margin-top:22px}
+.vids h4{font:700 15px "Instrument Sans",sans-serif;color:var(--fuchsia);margin:0 0 10px}
+.vrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.vid{position:relative;display:block;padding:8px 8px 0;text-decoration:none;color:#2b0d22;transform:rotate(var(--r,0deg));transition:transform .2s}
+.vid:nth-child(odd){--r:-1deg}.vid:nth-child(even){--r:1deg}
+.vid:hover{transform:rotate(0) translateY(-3px)}
+.vid img{width:100%;height:130px;object-fit:cover}
+.vid .play{position:absolute;left:50%;top:73px;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#c8175f;box-shadow:0 4px 12px #4a123660}
+.vid .play::after{content:"";position:absolute;left:21px;top:16px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vcap{display:block;font-size:14px;font-weight:600;padding:8px 2px 10px}
+@media(max-width:860px){.b7,.b8,.b9{grid-column:auto;margin-top:0}}
+</style>
+<section id="ekip" class="team band">
+<div class="wrap">
+  <div class="head">
+    <h2><span class="tr">Saha, takım ve sahne</span><span class="en">Field, team and stage</span></h2>
+    <p class="tr">Kasım 2023'ten beri STNM'deyim: İHA, İDA, hava savunma ve yapay zekâ alanlarında çalışan disiplinlerarası bir takım. Kod yazmanın yanında takımın görünen yüzünde de çalışıyorum.</p>
+    <p class="en">I've been part of STNM since November 2023, an interdisciplinary team working on UAVs, unmanned surface vehicles, air defence and AI. Besides writing code, I work on how the team presents itself.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><b><span class="tr">Mentorluk</span><span class="en">Mentoring</span></b><p class="tr">Takıma yeni katılan üyelere ve alt ekiplere teknik mentorluk.</p><p class="en">Technical mentoring for new members and sub-teams.</p></div>
+    <div class="role"><b><span class="tr">Kulüp sekreterliği</span><span class="en">Club secretary</span></b><p class="tr">Sponsorluk başvuruları ve sunumlarıyla takımın kaynak bulmasına katkı.</p><p class="en">Sponsorship applications and presentations that help the team find resources.</p></div>
+    <div class="role"><b><span class="tr">Görsel anlatım</span><span class="en">Visual storytelling</span></b><p class="tr">Sosyal medya ve afiş tasarımı.</p><p class="en">Social media and poster design.</p></div>
+  </div>
+  <div class="ribbons">
+    <div class="rib"><b>2026</b><span class="tr">TEKNOFEST Güneydoğu Hava Savunma Sistemleri finalisti</span><span class="en">TEKNOFEST Southeast Air Defence Systems finalist</span></div>
+    <div class="rib"><b>2025</b><span class="tr">TEKNOFEST İnsansız Deniz Aracı finalisti</span><span class="en">TEKNOFEST Unmanned Surface Vehicle finalist</span></div>
+    <div class="rib"><b>2024</b><span class="tr">TEKNOFEST Doğal Dil İşleme (Turkcell) finalisti</span><span class="en">TEKNOFEST Natural Language Processing (Turkcell) finalist</span></div>
+    <div class="rib"><b>2024</b><span class="tr">Alibaba &amp; ATP Hackathon finalisti</span><span class="en">Alibaba &amp; ATP Hackathon finalist</span></div>
+  </div>
+  <div class="board">
+    <figure class="pol b1"><span class="tape"></span><img width="1600" height="1200" src="img/ida_team.jpg" alt="STNM takımı TEKNOFEST İDA yarışma alanında araçla" loading="lazy"><figcaption><span class="tr">TEKNOFEST 2025, İDA finali</span><span class="en">TEKNOFEST 2025, USV final</span></figcaption></figure>
+    <figure class="pol b2"><span class="tape olive"></span><img width="1600" height="1200" src="img/stnm_stand.jpg" alt="STNM tanıtım standı Fırat Üniversitesi'nde" loading="lazy"><figcaption><span class="tr">STNM standı, Nisan 2026</span><span class="en">STNM booth, April 2026</span></figcaption></figure>
+    <figure class="pol b3"><span class="tape"></span><img width="794" height="1123" src="img/stnm_poster.jpg" alt="STNM araçlarını tanıtan afiş" loading="lazy"><figcaption><span class="tr">STNM tanıtım afişi</span><span class="en">STNM promo poster</span></figcaption></figure>
+    <figure class="pol b4"><span class="tape olive"></span><img width="1600" height="1200" src="img/nlp_team.jpg" alt="Takım TEKNOFEST Türkçe Doğal Dil İşleme Yarışması ekranının önünde" loading="lazy"><figcaption><span class="tr">NLP finali, Bilişim Vadisi, Ağustos 2024</span><span class="en">NLP final, Bilişim Vadisi, August 2024</span></figcaption></figure>
+    <figure class="pol b5"><span class="tape"></span><img width="1600" height="900" src="img/hack.jpg" alt="Takım ATP Alibaba Cloud Hackathon panosunun önünde" loading="lazy"><figcaption><span class="tr">Alibaba &amp; ATP Hackathon, Mayıs 2024</span><span class="en">Alibaba &amp; ATP Hackathon, May 2024</span></figcaption></figure>
+    <figure class="pol b6"><span class="tape olive"></span><img width="1600" height="1200" src="img/stnm_team.jpg" alt="STNM takımı birlikte yemekte" loading="lazy"><figcaption><span class="tr">Takımla, Nisan 2026</span><span class="en">With the team, April 2026</span></figcaption></figure>
+    <figure class="pol b7"><img width="1600" height="1200" src="img/tf_stage.jpg" alt="STNM ekibi TEKNOFEST 2026 alanında kameraların önünde" loading="lazy"><figcaption><span class="tr">TEKNOFEST 2026 final alanında sistemimiz</span><span class="en">Our system at the TEKNOFEST 2026 final</span></figcaption></figure>
+    <figure class="pol b8"><img width="1600" height="1200" src="img/lab_night.jpg" alt="Büşra ve takım arkadaşları gece laboratuvarda" loading="lazy"><figcaption><span class="tr">Laboratuvarda gece mesaisi</span><span class="en">Late night in the lab</span></figcaption></figure>
+    <figure class="pol b9"><img width="1200" height="1600" src="img/tf_nlp_screen.jpg" alt="TEKNOFEST Türkçe Doğal Dil İşleme Yarışması ekranı" loading="lazy"><figcaption><span class="tr">Türkçe Doğal Dil İşleme finali, Ağustos 2024</span><span class="en">Turkish NLP final, August 2024</span></figcaption></figure>
+  </div>
+</div>
+</section>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.tl{list-style:none;margin:20px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(8.5em,auto) minmax(0,1fr);gap:4px 22px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:700;color:var(--fuchsia);white-space:nowrap;font-size:15px}
+.tl strong{display:block;font-family:"Instrument Sans",sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+.tl span.o{display:block;font-size:15px;color:var(--mute)}
+.skills{display:grid;gap:18px;margin-top:20px}
+.sk{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.sk h3{font-size:24px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;padding:4px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:860px){.exp{grid-template-columns:1fr}}
+@media(max-width:480px){.tl li{grid-template-columns:1fr}}
+</style>
+<section id="beceriler" class="band">
+<div class="wrap exp">
+  <div>
+    <h2><span class="tr">Yol haritam</span><span class="en">Timeline</span></h2>
+    <ol class="tl">
+      <li><time><span class="tr">Kas 2024 –</span><span class="en">Nov 2024 –</span></time><div><strong><span class="tr">Yarı zamanlı veri mühendisi</span><span class="en">Part-time data engineer</span></strong><span class="o"><span class="tr">GTÜ Teknoloji Transfer Ofisi A.Ş., TÜBİTAK BİLGEM bursiyeri</span><span class="en">GTU Technology Transfer Office Inc., TÜBİTAK BİLGEM scholar</span></span></div></li>
+      <li><time><span class="tr">Yaz 2026</span><span class="en">Summer 2026</span></time><div><strong><span class="tr">Yapay zekâ stajyeri</span><span class="en">AI intern</span></strong><span class="o"><span class="tr">IntelliumAI, 40 gün: PhotoAI</span><span class="en">IntelliumAI, 40 days: PhotoAI</span></span></div></li>
+      <li><time><span class="tr">Kas 2023 –</span><span class="en">Nov 2023 –</span></time><div><strong><span class="tr">Yazılım ekibi ve kulüp sekreteri</span><span class="en">Software team &amp; club secretary</span></strong><span class="o"><span class="tr">STNM Takımı, Fırat Üniversitesi</span><span class="en">STNM Team, Fırat University</span></span></div></li>
+      <li><time><span class="tr">Devam ediyor</span><span class="en">Ongoing</span></time><div><strong><span class="tr">Proje yürütücüsü</span><span class="en">Project lead</span></strong><span class="o">CarbonSight, TÜBİTAK BİGG</span></div></li>
+      <li><time><span class="tr">Tem 2027</span><span class="en">Jul 2027</span></time><div><strong><span class="tr">Yazılım Mühendisliği lisans</span><span class="en">BSc Software Engineering</span></strong><span class="o"><span class="tr">Fırat Üniversitesi Teknoloji Fakültesi, 4. sınıf</span><span class="en">Fırat University, Faculty of Technology, 4th year</span></span></div></li>
+    </ol>
+  </div>
+  <div>
+    <h2><span class="tr">Alet çantam</span><span class="en">Toolkit</span></h2>
+    <div class="skills">
+      <div class="sk"><h3><span class="tr">Yapay zekâ ve görü</span><span class="en">AI &amp; vision</span></h3><div class="chips"><span>YOLO</span><span>OpenCV</span><span>BERT / BERTurk fine-tuning</span><span>NER</span><span>ABSA</span><span>Transformers</span><span><span class="tr">VLM inference (LM Studio, on-premise)</span><span class="en">VLM inference (LM Studio, on-premise)</span></span><span>Gemini API</span><span>HDBSCAN</span><span><span class="tr">Veri çoğaltma</span><span class="en">Data augmentation</span></span></div></div>
+      <div class="sk"><h3><span class="tr">Backend ve mobil</span><span class="en">Backend &amp; mobile</span></h3><div class="chips"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Alembic</span><span>Pydantic</span><span>REST API</span><span>JWT</span><span>Flutter</span><span>Edge TTS</span></div></div>
+      <div class="sk"><h3><span class="tr">Robotik ve otonom sistemler</span><span class="en">Robotics &amp; autonomy</span></h3><div class="chips"><span>ROS 2</span><span>Gazebo</span><span>ArduPilot SITL</span><span>MAVLink</span><span>Pixhawk</span><span>Jetson Orin</span><span>ZED 2 / 2i</span><span>Lidar</span></div></div>
+      <div class="sk"><h3><span class="tr">Araçlar ve diller</span><span class="en">Tools &amp; languages</span></h3><div class="chips"><span>Docker</span><span>Ubuntu / Linux</span><span>Git / GitHub</span><span>draw.io</span><span><span class="tr">Türkçe: ana dil</span><span class="en">Turkish: native</span></span><span><span class="tr">İngilizce: A2, teknik okuma güçlü</span><span class="en">English: A2, strong technical reading</span></span></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+.back{background:var(--powder)}
+.back .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.back h2{font-size:clamp(44px,6.5vw,88px);font-weight:800;letter-spacing:-.02em}
+.back h2 i{font-weight:500}
+.back p{margin:16px 0 0;max-width:52ch;font-size:18px}
+.contact{display:grid;gap:12px}
+.contact div{border-top:1.5px solid var(--ink);padding-top:8px}
+.contact small{display:block;font-size:14px;color:var(--mute)}
+.contact a{font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.colophon{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-top:clamp(28px,4vw,48px)}
+.colophon .s{font-family:"Pinyon Script",cursive;font-size:30px;color:var(--fuchsia)}
+@media(max-width:760px){.back .wrap{grid-template-columns:1fr}}
+</style>
+<footer id="iletisim" class="back band">
+<div class="wrap">
+  <div>
+    <h2><span class="tr">Birlikte <i>üretelim.</i></span><span class="en">Let's <i>build</i> together.</span></h2>
+    <p class="tr">8 Şubat – 30 Mayıs 2027 arasındaki tam zamanlı iş yeri eğitimim için savunma, yapay zekâ, görüntü işleme, robotik ve backend ekipleriyle tanışmak isterim. Türkiye'nin her yerine gelebilirim.</p>
+    <p class="en">I'm looking for a full-time internship between 8 February and 30 May 2027 with defence, AI, computer vision, robotics or backend teams, anywhere in Türkiye.</p>
+  </div>
+  <div class="contact">
+    <div><small><span class="tr">E-posta</span><span class="en">Email</span></small><a href="mailto:busraerdm994@gmail.com">busraerdm994@gmail.com</a></div>
+    <div><small>GitHub</small><a href="https://github.com/busraerdmm994">github.com/busraerdmm994</a></div>
+    <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/b%C3%BC%C5%9Fra-erdem">linkedin.com/in/büşra-erdem</a></div>
+  </div>
+  <div class="colophon"><span class="s">Büşra Erdem</span><span><span class="tr">Fırat Üniversitesi, Elazığ · 2026</span><span class="en">Fırat University, Elazığ · 2026</span></span></div>
+</div>
+</footer>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1300px);max-height:94vh;overflow:visible}
+dialog::backdrop{background:#1c0a17e6}
+dialog img{max-height:82vh;max-width:min(94vw,1300px);width:auto;margin:auto;background:#fffaf4;padding:8px}
+dialog p{color:#fff;text-align:center;margin:10px 0 0;font-size:15px}
+.lbb{position:fixed;width:48px;height:48px;border-radius:50%;border:0;background:#fffaf4;color:#2b0d22;font-size:24px;cursor:pointer}
+.lbx{top:14px;right:14px}.lbp{left:12px;top:50%}.lbn{right:12px;top:50%}
+</style>
+<dialog id="lb" aria-label="Fotoğraf"><button type="button" class="lbb lbx" aria-label="Kapat">×</button><button type="button" class="lbb lbp" aria-label="Önceki">‹</button><button type="button" class="lbb lbn" aria-label="Sonraki">›</button><img alt=""><p></p></dialog>
+
+<script>
+{
+  const root=document.documentElement;
+  const setLang=l=>{root.dataset.lang=l;root.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));try{localStorage.setItem('be-lang',l)}catch(e){}};
+  let saved=null;try{saved=localStorage.getItem('be-lang')}catch(e){}
+  if(location.hash==='#en')saved='en';
+  if(saved==='en')setLang('en');
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+  // Makaralar: önceki/sonraki ve ok tuşları
+  document.querySelectorAll('.reel-wrap').forEach(w=>{
+    const r=w.querySelector('.reel'),items=[...r.children];
+    if(items.length<2)return;
+    let nav=w.querySelector('.reel-nav');
+    if(!nav){nav=document.createElement('div');nav.className='reel-nav';w.appendChild(nav)}
+    const p=document.createElement('button'),n=document.createElement('button'),c=document.createElement('span');
+    p.type=n.type='button';p.textContent='‹';n.textContent='›';p.setAttribute('aria-label','Önceki / Previous');n.setAttribute('aria-label','Sonraki / Next');
+    nav.prepend(p,n,c);
+    const cur=()=>{let best=0,d=1e9;items.forEach((it,i)=>{const x=Math.abs(it.offsetLeft-r.offsetLeft-r.scrollLeft);if(x<d){d=x;best=i}});return best};
+    const show=()=>{c.textContent=(cur()+1)+' / '+items.length};
+    const go=k=>{const i=Math.max(0,Math.min(items.length-1,cur()+k));r.scrollTo({left:items[i].offsetLeft-r.offsetLeft-6,behavior:'smooth'})};
+    p.addEventListener('click',()=>go(-1));n.addEventListener('click',()=>go(1));
+    r.tabIndex=0;r.setAttribute('aria-label','Fotoğraflar / Photos');
+    r.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+    r.addEventListener('scroll',()=>requestAnimationFrame(show),{passive:true});show();
+  });
+
+  // Büyük görüntü
+  const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
+  let set=[],idx=0;
+  const open=()=>{const f=set[idx],im=f.querySelector('img');li.src=im.src;li.alt=im.alt;const cap=f.querySelector('figcaption');lp.textContent=cap?cap.innerText.trim():im.alt;lb.querySelector('.lbp').hidden=lb.querySelector('.lbn').hidden=set.length<2};
+  document.querySelectorAll('.reel .pol,.board .pol,.collage .pol,.side .pol').forEach(f=>{
+    f.addEventListener('click',()=>{set=[...f.parentElement.querySelectorAll('.pol')];idx=set.indexOf(f);open();try{lb.showModal()}catch(e){}});
+  });
+  lb.querySelector('.lbx').addEventListener('click',()=>lb.close());
+  lb.querySelector('.lbp').addEventListener('click',()=>{idx=(idx-1+set.length)%set.length;open()});
+  lb.querySelector('.lbn').addEventListener('click',()=>{idx=(idx+1)%set.length;open()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){idx=(idx-1+set.length)%set.length;open()}if(e.key==='ArrowRight'){idx=(idx+1)%set.length;open()}});
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+}
+</script>
+</body>
+</html>
